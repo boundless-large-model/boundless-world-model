@@ -90,8 +90,8 @@ class LoadVideoChunk(DataProcessingOperator, FrameSamplerByRateMixin):
         total_raw_frames = reader.count_frames()
         
         start = max(0, start_frame if start_frame is not None else 0)
-        end = min(total_raw_frames, end_frame if end_frame is not None else total_raw_frames)
-        clip_frames = max(0, end - start)
+        end_exclusive = min(total_raw_frames, end_frame + 1) if end_frame is not None else total_raw_frames
+        clip_frames = max(0, end_exclusive - start)
 
         # x / clip_frames = self.frame_rate / raw_frame_rate
         available_frames = int(clip_frames * self.frame_rate / raw_frame_rate) if self.fix_frame_rate else clip_frames
@@ -147,8 +147,8 @@ class LoadGIFChunk(DataProcessingOperator):
         total_raw_frames = len(images)
         
         start = max(0, start_frame if start_frame is not None else 0)
-        end = min(total_raw_frames, end_frame if end_frame is not None else total_raw_frames)
-        clip_frames = max(0, end - start)
+        end_exclusive = min(total_raw_frames, end_frame + 1) if end_frame is not None else total_raw_frames
+        clip_frames = max(0, end_exclusive - start)
 
         num_frames = self.get_num_frames(clip_frames)
         frames = []
